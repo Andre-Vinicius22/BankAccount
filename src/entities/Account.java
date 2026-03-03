@@ -47,6 +47,13 @@ public class Account {
         this.balance -= withdrawal + this.withdrawalFee;
     }
 
+    public void transfer(double amount, Account destinationAccount) {
+        if (this.balance > amount) {
+            this.balance -= amount;
+            destinationAccount.deposit(amount);
+        }
+    }
+
     public void getAccountInformation() {
         System.out.printf("Account %d, Holder: %s, Balance: $ %.2f %n", this.getAccountNumber(), this.getAccountHolder(), this.getBalance());
     }
